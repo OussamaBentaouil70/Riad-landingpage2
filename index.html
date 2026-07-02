@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riad Amani — A Sanctuary in Marrakech</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+<script src="index.js" defer></script>
+</head>
+<body>
+
+<!-- Sticky WhatsApp Button -->
+<a href="https://wa.me/212600000000?text=Hello%20Riad%20Amani%2C%20I%20have%20a%20question." target="_blank" class="sticky-whatsapp" aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- Header -->
+<header id="header" class="fixed top-0 left-0 right-0 z-40 py-6">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between">
+    <a href="#hero" class="font-serif text-2xl tracking-wide" style="color: var(--ink);">
+      Riad <span class="italic font-light">Amani</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-10 text-sm tracking-wide" style="color: var(--ink-soft);">
+      <a href="#about" class="hover:text-[color:var(--terracotta)] transition-colors">Story</a>
+      <a href="#services" class="hover:text-[color:var(--terracotta)] transition-colors">Experience</a>
+      <a href="#gallery" class="hover:text-[color:var(--terracotta)] transition-colors">Gallery</a>
+      <a href="#faq" class="hover:text-[color:var(--terracotta)] transition-colors">Questions</a>
+      <a href="#contact" class="hover:text-[color:var(--terracotta)] transition-colors">Contact</a>
+    </nav>
+    <a href="#contact" class="hidden md:inline-flex text-sm tracking-wider uppercase border-b border-[color:var(--ink)] pb-1 btn-secondary hover:text-[color:var(--terracotta)] hover:border-[color:var(--terracotta)]">
+      Reserve
+    </a>
+    <button class="md:hidden" id="menu-toggle" aria-label="Open menu">
+      <i data-lucide="menu" class="w-6 h-6" style="color: var(--ink);"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu fixed inset-0 z-50 p-8 md:hidden" style="background: var(--ink); color: var(--off-white);" id="mobile-menu">
+  <div class="flex justify-between items-center mb-12">
+    <span class="font-serif text-2xl">Riad <span class="italic font-light">Amani</span></span>
+    <button id="menu-close" aria-label="Close menu">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+  </div>
+  <nav class="flex flex-col gap-6 text-3xl font-serif">
+    <a href="#about" class="mobile-link italic font-light">Story</a>
+    <a href="#services" class="mobile-link italic font-light">Experience</a>
+    <a href="#gallery" class="mobile-link italic font-light">Gallery</a>
+    <a href="#faq" class="mobile-link italic font-light">Questions</a>
+    <a href="#contact" class="mobile-link italic font-light">Contact</a>
+  </nav>
+</div>
+
+<!-- Hero -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-32 pb-16">
+  <div class="absolute inset-0 z-0">
+    <img src="https://picsum.photos/seed/marrakech-arch-soft-light/1920/1280.jpg" class="absolute inset-0 w-full h-full object-cover hero-bg-img" alt="Riad architecture in soft morning light">
+    <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(250, 246, 238, 0.98) 0%, rgba(250, 246, 238, 0.92) 35%, rgba(250, 246, 238, 0.75) 65%, rgba(250, 246, 238, 0.5) 100%);"></div>
+    <div class="absolute inset-0 mashrabiya opacity-10"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10 w-full">
+    <div class="lg:col-span-7 fade-up">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="h-px w-12" style="background: var(--terracotta);"></span>
+        <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--terracotta);">Marrakech · Médina</span>
+      </div>
+      <h1 class="font-serif text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-8" style="color: var(--ink);">
+        A sanctuary of<br>
+        <span class="italic font-light" style="color: var(--sage-dark);">stillness,</span><br>
+        carved from light.
+      </h1>
+      <p class="text-lg max-w-xl mb-10 leading-relaxed" style="color: var(--ink-soft);">
+        Behind an unassuming door in the heart of the Medina, Riad Amani opens into a courtyard of orange blossom, slow water, and hand-cut zellige. A house built for the art of staying still.
+      </p>
+      <div class="flex flex-wrap items-center gap-8">
+        <a href="#contact" class="btn-primary inline-flex items-center gap-3 px-8 py-4 text-xs tracking-[0.2em] uppercase" style="background: var(--ink); color: var(--off-white);">
+          Reserve a stay
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#about" class="text-sm tracking-wide border-b border-[color:var(--ink)] pb-1 btn-secondary hover:text-[color:var(--terracotta)] hover:border-[color:var(--terracotta)]">
+          Read our story
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 fade-up" style="transition-delay: 200ms;">
+      <div class="p-8 lg:p-10 border" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.4); box-shadow: 0 30px 80px -20px rgba(47, 42, 31, 0.15);">
+        <div class="flex items-center justify-between mb-8">
+          <h3 class="font-serif text-2xl">Reserve your stay</h3>
+          <span class="text-xs tracking-wider uppercase" style="color: var(--terracotta);">From €240 / night</span>
+        </div>
+        <form class="space-y-2" id="hero-form" novalidate>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="field">
+              <label for="hero-checkin">Check in</label>
+              <input type="date" id="hero-checkin" name="checkin" required>
+              <div class="field-underline"></div>
+            </div>
+            <div class="field">
+              <label for="hero-checkout">Check out</label>
+              <input type="date" id="hero-checkout" name="checkout" required>
+              <div class="field-underline"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="field">
+              <label for="hero-guests">Guests</label>
+              <select id="hero-guests" name="guests">
+                <option>1 guest</option>
+                <option selected>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+              </select>
+              <div class="field-underline"></div>
+            </div>
+            <div class="field">
+              <label for="hero-room">Room</label>
+              <select id="hero-room" name="room">
+                <option>Courtyard Suite</option>
+                <option>Rooftop Chamber</option>
+                <option>Garden Room</option>
+                <option>Atlas Suite</option>
+              </select>
+              <div class="field-underline"></div>
+            </div>
+          </div>
+          <div class="field pt-2">
+            <label for="hero-message">Message (optional)</label>
+            <textarea id="hero-message" name="message" rows="2" class="resize-none" placeholder="Any special requests?"></textarea>
+            <div class="field-underline"></div>
+          </div>
+          <button type="submit" class="btn-primary w-full mt-6 py-4 text-xs tracking-[0.2em] uppercase" style="background: var(--terracotta); color: var(--off-white);">
+            Check availability
+          </button>
+          <p class="text-xs text-center mt-3 min-h-[1rem]" style="color: var(--ink-soft);" id="hero-form-message"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 fade-up" style="transition-delay: 500ms;">
+    <span class="text-[10px] tracking-[0.3em] uppercase" style="color: var(--ink-soft);">Scroll</span>
+    <div class="w-px h-12" style="background: linear-gradient(to bottom, var(--ink-soft), transparent);"></div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-28 lg:py-40 relative">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+      <div class="lg:col-span-5 fade-up">
+        <div class="relative">
+          <div class="aspect-[3/4] arch overflow-hidden border" style="border-color: rgba(201, 182, 143, 0.3);">
+            <img src="https://picsum.photos/seed/riad-courtyard-fountain/800/1066.jpg" alt="Riad courtyard with fountain" class="w-full h-full object-cover">
+          </div>
+          <div class="absolute -bottom-8 -right-6 w-40 h-52 arch overflow-hidden border-4 hidden lg:block shadow-2xl" style="border-color: var(--off-white);">
+            <img src="https://picsum.photos/seed/moroccan-zellige-tile/400/520.jpg" alt="Zellige tile detail" class="w-full h-full object-cover">
+          </div>
+          <div class="absolute top-4 left-4 px-4 py-2 text-[10px] tracking-[0.2em] uppercase" style="background: var(--off-white); color: var(--terracotta);">
+            The courtyard · 2024
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 fade-up" style="transition-delay: 150ms;">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="h-px w-12" style="background: var(--terracotta);"></span>
+          <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--terracotta);">Our Story</span>
+        </div>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] mb-8" style="color: var(--ink);">
+          The art of <span class="italic font-light">staying still.</span>
+        </h2>
+        <div class="space-y-6 text-lg max-w-xl leading-relaxed" style="color: var(--ink-soft);">
+          <p>For three generations, Riad Amani has been a family home. Its walls hold the laughter of children, the scent of slow-simmered tagine, the quiet hours of afternoon prayer. In 2014, we opened our doors — gently, deliberately — to travellers seeking something the modern world rarely offers: a place to slow down.</p>
+          <p>Every detail is intentional. The zellige was cut by hand in Fez. The cedar screens were carved by a master in Essaouira. The orange trees in the courtyard were planted by our grandmother. Nothing here is decoration; everything has a story, a hand, a memory.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 lg:gap-8 mt-12 pt-12 border-t" style="border-color: rgba(201, 182, 143, 0.3);">
+          <div>
+            <div class="font-serif text-3xl mb-2" style="color: var(--terracotta);">01</div>
+            <h4 class="font-serif text-lg mb-2">Stillness</h4>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">A house designed for quiet. No televisions. No hurry.</p>
+          </div>
+          <div>
+            <div class="font-serif text-3xl mb-2" style="color: var(--terracotta);">02</div>
+            <h4 class="font-serif text-lg mb-2">Craft</h4>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">Every surface made by hand. Every meal cooked to order.</p>
+          </div>
+          <div>
+            <div class="font-serif text-3xl mb-2" style="color: var(--terracotta);">03</div>
+            <h4 class="font-serif text-lg mb-2">Hospitality</h4>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">You arrive as a guest. You leave — we hope — as a friend.</p>
+          </div>
+        </div>
+
+        <!-- Section WhatsApp CTA -->
+        <div class="mt-12 fade-up">
+          <a href="https://wa.me/212600000000?text=Hello%20Riad%20Amani%2C%20I%27d%20love%20to%20learn%20more%20about%20your%20story%20and%20rooms." target="_blank" class="whatsapp-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Inquire about our story
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-28 lg:py-40 zellige-bg">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 lg:mb-20 fade-up">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <span class="h-px w-12" style="background: var(--terracotta);"></span>
+        <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--terracotta);">Experience</span>
+        <span class="h-px w-12" style="background: var(--terracotta);"></span>
+      </div>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] max-w-3xl mx-auto" style="color: var(--ink);">
+        Days shaped by <span class="italic font-light">small rituals.</span>
+      </h2>
+      <p class="text-lg max-w-2xl mx-auto mt-6 leading-relaxed" style="color: var(--ink-soft);">
+        Breakfast on the rooftop at first light. Mint tea as the call to prayer drifts over the medina. An hour in the hammam. A slow walk home through the souks at dusk.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 lg:gap-6">
+      <!-- Cards -->
+      <div class="service-card p-8 lg:p-10 border fade-up" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.3);">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-5">
+            <div class="w-12 h-12 flex items-center justify-center border flex-shrink-0" style="border-color: var(--terracotta); color: var(--terracotta);">
+              <i data-lucide="droplets" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl mb-2 service-title transition-colors" style="color: var(--ink);">Hammam Ritual</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">Steam, black soap, ghassoul clay, argan oil.</p>
+            </div>
+          </div>
+          <i data-lucide="plus" class="w-5 h-5 toggle-icon flex-shrink-0 mt-2" style="color: var(--terracotta);"></i>
+        </div>
+        <div class="details">
+          <div class="pt-6 border-t" style="border-color: rgba(201, 182, 143, 0.3);">
+            <p class="text-base leading-relaxed mb-4" style="color: var(--ink-soft);">Our hammam is small and private — a single room of steam, warm stone, and filtered light. The full ritual takes 90 minutes: steam, black soap exfoliation, ghassoul clay wrap, rinse, and a final massage with argan oil pressed by a women's cooperative near Essaouira.</p>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">Hours</div><div>9:00 – 20:00 daily</div></div>
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">From</div><div>€65 per person</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card p-8 lg:p-10 border fade-up" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.3); transition-delay: 100ms;">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-5">
+            <div class="w-12 h-12 flex items-center justify-center border flex-shrink-0" style="border-color: var(--terracotta); color: var(--terracotta);">
+              <i data-lucide="utensils" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl mb-2 service-title transition-colors" style="color: var(--ink);">Courtyard Dining</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">Family recipes, served under the stars.</p>
+            </div>
+          </div>
+          <i data-lucide="plus" class="w-5 h-5 toggle-icon flex-shrink-0 mt-2" style="color: var(--terracotta);"></i>
+        </div>
+        <div class="details">
+          <div class="pt-6 border-t" style="border-color: rgba(201, 182, 143, 0.3);">
+            <p class="text-base leading-relaxed mb-4" style="color: var(--ink-soft);">Amina, our chef, cooks the way she learned from her grandmother in the Souss valley: slow tagines, hand-rolled couscous on Fridays, pastilla for celebrations. Dinner is served at one long table in the courtyard, by candlelight, beneath the orange trees.</p>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">Hours</div><div>19:00 – 22:00 daily</div></div>
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">From</div><div>€38 per person</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card p-8 lg:p-10 border fade-up" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.3);">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-5">
+            <div class="w-12 h-12 flex items-center justify-center border flex-shrink-0" style="border-color: var(--terracotta); color: var(--terracotta);">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl mb-2 service-title transition-colors" style="color: var(--ink);">Medina Walks</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">A guided wander, far from the guidebooks.</p>
+            </div>
+          </div>
+          <i data-lucide="plus" class="w-5 h-5 toggle-icon flex-shrink-0 mt-2" style="color: var(--terracotta);"></i>
+        </div>
+        <div class="details">
+          <div class="pt-6 border-t" style="border-color: rgba(201, 182, 143, 0.3);">
+            <p class="text-base leading-relaxed mb-4" style="color: var(--ink-soft);">Karim, who has lived in the medina his whole life, will walk you through the souks — not the tourist alleys, but the ones where Marrakech actually lives. Spice merchants, metalworkers, the dyers' quarter, a tea at his uncle's shop. Three hours, slow pace, many stories.</p>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">Duration</div><div>3 hours, mornings</div></div>
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">From</div><div>€45 per person</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card p-8 lg:p-10 border fade-up" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.3); transition-delay: 100ms;">
+        <div class="flex items-start justify-between">
+          <div class="flex items-start gap-5">
+            <div class="w-12 h-12 flex items-center justify-center border flex-shrink-0" style="border-color: var(--terracotta); color: var(--terracotta);">
+              <i data-lucide="sun" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl mb-2 service-title transition-colors" style="color: var(--ink);">Rooftop Sunset</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">Mint tea, pastries, the Atlas turning pink.</p>
+            </div>
+          </div>
+          <i data-lucide="plus" class="w-5 h-5 toggle-icon flex-shrink-0 mt-2" style="color: var(--terracotta);"></i>
+        </div>
+        <div class="details">
+          <div class="pt-6 border-t" style="border-color: rgba(201, 182, 143, 0.3);">
+            <p class="text-base leading-relaxed mb-4" style="color: var(--ink-soft);">An hour before the sun drops behind the Atlas, we lay out a tray on the rooftop: mint tea poured from a height, almond pastries from a bakery on Rue Bab Doukkala, small cushions, a wool blanket if the air turns cool. The call to prayer rises from a dozen minarets. The sky does the rest.</p>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">Hours</div><div>One hour before sunset</div></div>
+              <div><div class="text-xs tracking-wider uppercase mb-1" style="color: var(--ink-soft);">Included</div><div>For all guests</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section WhatsApp CTA -->
+    <div class="text-center mt-16 fade-up">
+      <a href="https://wa.me/212600000000?text=Hello%20Riad%20Amani%2C%20I%27m%20interested%20in%20your%20experiences%20and%20services." target="_blank" class="whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book an experience
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="py-28 lg:py-40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12 lg:mb-16 fade-up">
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="h-px w-12" style="background: var(--terracotta);"></span>
+          <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--terracotta);">Gallery</span>
+        </div>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05]" style="color: var(--ink);">
+          A house, <span class="italic font-light">in light.</span>
+        </h2>
+      </div>
+      <p class="max-w-md text-base lg:text-lg leading-relaxed" style="color: var(--ink-soft);">
+        Photographs by our friend Yasmine, who visits each spring to capture the riad as the light returns.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-3 lg:gap-4">
+      <div class="col-span-12 md:col-span-7 kenburns-img arch overflow-hidden aspect-[4/3] fade-up" data-large="https://picsum.photos/seed/riad-courtyard-arch-morning/1600/1200.jpg">
+        <img src="https://picsum.photos/seed/riad-courtyard-arch-morning/1200/900.jpg" alt="Courtyard arch in morning light">
+        <div class="zoom-indicator"><i data-lucide="maximize-2" class="w-4 h-4" style="color: var(--ink);"></i></div>
+      </div>
+      <div class="col-span-12 md:col-span-5 grid grid-cols-1 gap-3 lg:gap-4">
+        <div class="kenburns-img arch overflow-hidden aspect-[4/3] fade-up" style="transition-delay: 100ms;" data-large="https://picsum.photos/seed/moroccan-doorway-blue/1200/900.jpg">
+          <img src="https://picsum.photos/seed/moroccan-doorway-blue/600/450.jpg" alt="Blue doorway">
+          <div class="zoom-indicator"><i data-lucide="maximize-2" class="w-4 h-4" style="color: var(--ink);"></i></div>
+        </div>
+        <div class="kenburns-img arch overflow-hidden aspect-[4/3] fade-up" style="transition-delay: 200ms;" data-large="https://picsum.photos/seed/riad-bedroom-textiles/1200/900.jpg">
+          <img src="https://picsum.photos/seed/riad-bedroom-textiles/600/450.jpg" alt="Bedroom textiles">
+          <div class="zoom-indicator"><i data-lucide="maximize-2" class="w-4 h-4" style="color: var(--ink);"></i></div>
+        </div>
+      </div>
+      <div class="col-span-12 md:col-span-4 kenburns-img arch overflow-hidden aspect-[4/3] fade-up" data-large="https://picsum.photos/seed/marrakech-rooftop-sunset/1200/900.jpg">
+        <img src="https://picsum.photos/seed/marrakech-rooftop-sunset/600/450.jpg" alt="Rooftop at sunset">
+        <div class="zoom-indicator"><i data-lucide="maximize-2" class="w-4 h-4" style="color: var(--ink);"></i></div>
+      </div>
+      <div class="col-span-12 md:col-span-4 kenburns-img arch overflow-hidden aspect-[4/3] fade-up" style="transition-delay: 100ms;" data-large="https://picsum.photos/seed/moroccan-fountain-tile/1200/900.jpg">
+        <img src="https://picsum.photos/seed/moroccan-fountain-tile/600/450.jpg" alt="Fountain with zellige">
+        <div class="zoom-indicator"><i data-lucide="maximize-2" class="w-4 h-4" style="color: var(--ink);"></i></div>
+      </div>
+      <div class="col-span-12 md:col-span-4 kenburns-img arch overflow-hidden aspect-[4/3] fade-up" style="transition-delay: 200ms;" data-large="https://picsum.photos/seed/riad-lounge-cushions/1200/900.jpg">
+        <img src="https://picsum.photos/seed/riad-lounge-cushions/600/450.jpg" alt="Lounge with cushions">
+        <div class="zoom-indicator"><i data-lucide="maximize-2" class="w-4 h-4" style="color: var(--ink);"></i></div>
+      </div>
+    </div>
+
+    <!-- Section WhatsApp CTA -->
+    <div class="text-center mt-16 fade-up">
+      <a href="https://wa.me/212600000000?text=Hello%20Riad%20Amani%2C%20I%27d%20love%20to%20see%20more%20photos%20of%20the%20riad." target="_blank" class="whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Request more photos
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-28 lg:py-40 linen-bg">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 lg:mb-20 fade-up">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <span class="h-px w-12" style="background: var(--terracotta);"></span>
+        <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--terracotta);">Guests</span>
+        <span class="h-px w-12" style="background: var(--terracotta);"></span>
+      </div>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05]" style="color: var(--ink);">
+        Words left <span class="italic font-light">behind.</span>
+      </h2>
+      <p class="text-xs mt-6 tracking-[0.25em] uppercase" style="color: var(--ink-soft);">Hover over each card to read</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 lg:gap-6">
+      <div class="testimonial-card p-8 border fade-up" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.3);">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2" style="border-color: var(--terracotta);">
+            <img src="https://picsum.photos/seed/guest-eleanor-portrait/100/100.jpg" alt="Eleanor" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="font-serif text-lg">Eleanor M.</div>
+            <div class="text-[10px] tracking-[0.2em] uppercase" style="color: var(--ink-soft);">London · April</div>
+          </div>
+        </div>
+        <p class="text-base leading-relaxed min-h-[10rem]" style="color: var(--ink);">
+          <span class="testimonial-text" data-full="I came for three nights and stayed for seven. The courtyard at dawn, the slow pour of mint tea, the way Karim remembered exactly how I like my coffee. It is the first place in years I have truly rested."></span><span class="typing-cursor" style="display: none;"></span>
+        </p>
+      </div>
+
+      <div class="testimonial-card p-8 border fade-up" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.3); transition-delay: 100ms;">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2" style="border-color: var(--terracotta);">
+            <img src="https://picsum.photos/seed/guest-thomas-portrait/100/100.jpg" alt="Thomas" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="font-serif text-lg">Thomas &amp; Inès</div>
+            <div class="text-[10px] tracking-[0.2em] uppercase" style="color: var(--ink-soft);">Brussels · November</div>
+          </div>
+        </div>
+        <p class="text-base leading-relaxed min-h-[10rem]" style="color: var(--ink);">
+          <span class="testimonial-text" data-full="We have travelled widely, and we have never been cared for like this. Amina cooked a vegetarian pastilla for Inès without being asked twice. Hassan drove us to the mountains and back as if we were his own. We are already planning our return."></span><span class="typing-cursor" style="display: none;"></span>
+        </p>
+      </div>
+
+      <div class="testimonial-card p-8 border fade-up" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.3); transition-delay: 200ms;">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2" style="border-color: var(--terracotta);">
+            <img src="https://picsum.photos/seed/guest-aiko-portrait/100/100.jpg" alt="Aiko" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="font-serif text-lg">Aiko T.</div>
+            <div class="text-[10px] tracking-[0.2em] uppercase" style="color: var(--ink-soft);">Kyoto · February</div>
+          </div>
+        </div>
+        <p class="text-base leading-relaxed min-h-[10rem]" style="color: var(--ink);">
+          <span class="testimonial-text" data-full="There is a Japanese word, ma, that means the meaningful pause between things. Riad Amani is built from ma. The silence between the call to prayer and the kettle. The space between the courtyard and the sky. I left softer than I arrived."></span><span class="typing-cursor" style="display: none;"></span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Section WhatsApp CTA -->
+    <div class="text-center mt-16 fade-up">
+      <a href="https://wa.me/212600000000?text=Hello%20Riad%20Amani%2C%20I%20have%20read%20your%20reviews%20and%20would%20like%20to%20book." target="_blank" class="whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book your stay
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-28 lg:py-40">
+  <div class="max-w-4xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 fade-up">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <span class="h-px w-12" style="background: var(--terracotta);"></span>
+        <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--terracotta);">Questions</span>
+        <span class="h-px w-12" style="background: var(--terracotta);"></span>
+      </div>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05]" style="color: var(--ink);">
+        Before you <span class="italic font-light">arrive.</span>
+      </h2>
+    </div>
+
+    <div class="space-y-0 fade-up">
+      <div class="faq-item border-b" style="border-color: rgba(201, 182, 143, 0.4);">
+        <button class="w-full flex items-center justify-between py-6 text-left gap-4">
+          <span class="faq-q font-serif text-lg md:text-xl transition-colors" style="color: var(--ink);">How do I find the riad in the medina?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 faq-icon flex-shrink-0" style="color: var(--terracotta);"></i>
+        </button>
+        <div class="faq-answer">
+          <p class="text-base leading-relaxed" style="color: var(--ink-soft);">We meet every guest at the nearest taxi drop-off point and walk them to the door. The medina can feel like a labyrinth on the first visit — we will not let you get lost. Detailed directions and a WhatsApp contact are sent with your confirmation.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b" style="border-color: rgba(201, 182, 143, 0.4);">
+        <button class="w-full flex items-center justify-between py-6 text-left gap-4">
+          <span class="faq-q font-serif text-lg md:text-xl transition-colors" style="color: var(--ink);">What time can I check in and check out?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 faq-icon flex-shrink-0" style="color: var(--terracotta);"></i>
+        </button>
+        <div class="faq-answer">
+          <p class="text-base leading-relaxed" style="color: var(--ink-soft);">Check-in is from 14:00 onwards. Check-out is by 11:00. We are happy to store luggage if you arrive early or have a later flight — and a freshening-up room is often available on request.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b" style="border-color: rgba(201, 182, 143, 0.4);">
+        <button class="w-full flex items-center justify-between py-6 text-left gap-4">
+          <span class="faq-q font-serif text-lg md:text-xl transition-colors" style="color: var(--ink);">Is breakfast included?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 faq-icon flex-shrink-0" style="color: var(--terracotta);"></i>
+        </button>
+        <div class="faq-answer">
+          <p class="text-base leading-relaxed" style="color: var(--ink-soft);">Yes. Breakfast is served on the rooftop from 8:00 to 10:30 — fresh bread, msemen, beghrir, house jam, olives, cheese, fruit, eggs to order, and the pot of coffee or mint tea of your choice. It is included in every room rate.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b" style="border-color: rgba(201, 182, 143, 0.4);">
+        <button class="w-full flex items-center justify-between py-6 text-left gap-4">
+          <span class="faq-q font-serif text-lg md:text-xl transition-colors" style="color: var(--ink);">Can you accommodate dietary restrictions?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 faq-icon flex-shrink-0" style="color: var(--terracotta);"></i>
+        </button>
+        <div class="faq-answer">
+          <p class="text-base leading-relaxed" style="color: var(--ink-soft);">Amina cooks vegetarian, vegan, and gluten-free meals with ease — much of the Moroccan table is naturally plant-based. Please mention any allergies or restrictions when you book, and we will plan the menu with you.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b" style="border-color: rgba(201, 182, 143, 0.4);">
+        <button class="w-full flex items-center justify-between py-6 text-left gap-4">
+          <span class="faq-q font-serif text-lg md:text-xl transition-colors" style="color: var(--ink);">Is the riad suitable for children?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 faq-icon flex-shrink-0" style="color: var(--terracotta);"></i>
+        </button>
+        <div class="faq-answer">
+          <p class="text-base leading-relaxed" style="color: var(--ink-soft);">We welcome children aged twelve and over. The riad is a quiet house by design — open staircases, deep pools in the courtyard, fragile surfaces — and we have found that older children get the most from the experience. We are happy to discuss exceptions.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b" style="border-color: rgba(201, 182, 143, 0.4);">
+        <button class="w-full flex items-center justify-between py-6 text-left gap-4">
+          <span class="faq-q font-serif text-lg md:text-xl transition-colors" style="color: var(--ink);">Do you offer airport transfers?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 faq-icon flex-shrink-0" style="color: var(--terracotta);"></i>
+        </button>
+        <div class="faq-answer">
+          <p class="text-base leading-relaxed" style="color: var(--ink-soft);">Yes. Hassan will meet you at Menara Airport with a sign and drive you to the medina gate, where Karim walks you to the door. The transfer is €35 each way, payable at the riad. The airport is approximately twenty minutes from us.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section WhatsApp CTA -->
+    <div class="text-center mt-16 fade-up">
+      <a href="https://wa.me/212600000000?text=Hello%20Riad%20Amani%2C%20I%20have%20a%20question." target="_blank" class="whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Ask us directly
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-28 lg:py-40 zellige-bg">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5 fade-up">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="h-px w-12" style="background: var(--terracotta);"></span>
+          <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--terracotta);">Contact</span>
+        </div>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] mb-8" style="color: var(--ink);">
+          Begin your <span class="italic font-light">stay.</span>
+        </h2>
+        <p class="text-lg mb-10 leading-relaxed" style="color: var(--ink-soft);">
+          Send us your dates and we will write back within a day — often much sooner — with availability, room suggestions, and any questions we have for you.
+        </p>
+
+        <div class="space-y-6 mb-10">
+          <div class="flex items-start gap-4">
+            <i data-lucide="map-pin" class="w-5 h-5 mt-1 flex-shrink-0" style="color: var(--terracotta);"></i>
+            <div>
+              <div class="text-[10px] tracking-[0.2em] uppercase mb-1" style="color: var(--ink-soft);">Address</div>
+              <div class="text-base leading-relaxed">Derb Amani 14, Sidi Ahmed Cherif<br>Médina, Marrakech 40000, Morocco</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <i data-lucide="phone" class="w-5 h-5 mt-1 flex-shrink-0" style="color: var(--terracotta);"></i>
+            <div>
+              <div class="text-[10px] tracking-[0.2em] uppercase mb-1" style="color: var(--ink-soft);">Phone</div>
+              <div class="text-base">+212 524 38 71 22</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <i data-lucide="mail" class="w-5 h-5 mt-1 flex-shrink-0" style="color: var(--terracotta);"></i>
+            <div>
+              <div class="text-[10px] tracking-[0.2em] uppercase mb-1" style="color: var(--ink-soft);">Email</div>
+              <div class="text-base">stay@riad-amani.ma</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative h-72 border overflow-hidden" style="border-color: rgba(201, 182, 143, 0.4); background: var(--paper);">
+          <svg viewBox="0 0 400 280" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <path d="M40 60 L40 220 L130 220 L130 240 L270 240 L270 220 L360 220 L360 60 L40 60 Z" fill="none" stroke="#9BAC8C" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>
+            <path d="M40 130 Q200 90 360 130" fill="none" stroke="#C9B68F" stroke-width="4" opacity="0.5"/>
+            <path d="M200 60 Q150 140 200 240" fill="none" stroke="#C9B68F" stroke-width="4" opacity="0.5"/>
+            <path d="M80 60 Q160 160 280 240" fill="none" stroke="#C9B68F" stroke-width="3" opacity="0.4"/>
+            <path d="M320 60 Q240 160 120 240" fill="none" stroke="#C9B68F" stroke-width="3" opacity="0.4"/>
+            <rect x="60" y="80" width="40" height="30" fill="#D4C5A0" opacity="0.35"/>
+            <rect x="110" y="90" width="35" height="25" fill="#D4C5A0" opacity="0.35"/>
+            <rect x="220" y="80" width="50" height="35" fill="#D4C5A0" opacity="0.35"/>
+            <rect x="280" y="90" width="40" height="30" fill="#D4C5A0" opacity="0.35"/>
+            <rect x="60" y="160" width="50" height="40" fill="#D4C5A0" opacity="0.35"/>
+            <rect x="280" y="160" width="40" height="40" fill="#D4C5A0" opacity="0.35"/>
+            <circle cx="200" cy="130" r="8" fill="none" stroke="#C66B3D" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="200" cy="130" r="3" fill="#C66B3D" opacity="0.7"/>
+            <text x="210" y="134" font-size="9" fill="#2F2A1F" opacity="0.7" font-family="Manrope, sans-serif">Jemaa el-Fnaa</text>
+            <g>
+              <circle cx="140" cy="180" r="14" fill="#C66B3D" opacity="0.25">
+                <animate attributeName="r" values="14;22;14" dur="2.5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="140" cy="180" r="7" fill="#C66B3D"/>
+              <circle cx="140" cy="180" r="3" fill="#FAF6EE"/>
+            </g>
+            <text x="152" y="184" font-size="10" fill="#2F2A1F" font-weight="600" font-family="Manrope, sans-serif">Riad Amani</text>
+            <g transform="translate(345, 35)">
+              <circle r="14" fill="none" stroke="#2F2A1F" stroke-width="0.5" opacity="0.5"/>
+              <text x="0" y="-16" font-size="8" text-anchor="middle" fill="#2F2A1F" opacity="0.7" font-family="Manrope, sans-serif">N</text>
+              <path d="M0 -8 L3 4 L0 1 L-3 4 Z" fill="#C66B3D"/>
+            </g>
+            <text x="10" y="20" font-size="8" fill="#2F2A1F" opacity="0.5" font-family="Manrope, sans-serif" letter-spacing="1">MEDINA OF MARRAKECH</text>
+            <text x="390" y="270" font-size="8" text-anchor="end" fill="#2F2A1F" opacity="0.4" font-family="Manrope, sans-serif">Scale · approximate</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 fade-up" style="transition-delay: 150ms;">
+        <div class="p-8 lg:p-12 border" style="background: var(--off-white); border-color: rgba(201, 182, 143, 0.4);">
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="field">
+                <label for="c-firstname">First name</label>
+                <input type="text" id="c-firstname" name="firstname" required>
+                <div class="field-underline"></div>
+              </div>
+              <div class="field">
+                <label for="c-lastname">Last name</label>
+                <input type="text" id="c-lastname" name="lastname" required>
+                <div class="field-underline"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" name="email" required>
+                <div class="field-underline"></div>
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone (optional)</label>
+                <input type="tel" id="c-phone" name="phone">
+                <div class="field-underline"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="field">
+                <label for="c-checkin">Check in</label>
+                <input type="date" id="c-checkin" name="checkin" required>
+                <div class="field-underline"></div>
+              </div>
+              <div class="field">
+                <label for="c-checkout">Check out</label>
+                <input type="date" id="c-checkout" name="checkout" required>
+                <div class="field-underline"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="field">
+                <label for="c-guests">Guests</label>
+                <select id="c-guests" name="guests">
+                  <option>1 guest</option>
+                  <option selected>2 guests</option>
+                  <option>3 guests</option>
+                  <option>4 guests</option>
+                </select>
+                <div class="field-underline"></div>
+              </div>
+              <div class="field">
+                <label for="c-room">Room preference</label>
+                <select id="c-room" name="room">
+                  <option>Courtyard Suite</option>
+                  <option>Rooftop Chamber</option>
+                  <option>Garden Room</option>
+                  <option>Atlas Suite</option>
+                  <option>No preference</option>
+                </select>
+                <div class="field-underline"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-message">Message (optional)</label>
+              <textarea id="c-message" name="message" rows="3" class="resize-none"></textarea>
+              <div class="field-underline"></div>
+            </div>
+
+            <label class="flex items-start gap-3 cursor-pointer mt-6">
+              <input type="checkbox" name="optin" class="mt-1">
+              <span class="text-sm leading-relaxed" style="color: var(--ink-soft);">
+                Yes, I'd like to receive occasional notes from Riad Amani — seasonal updates, new offerings, the rare travel tip. No more than once a season.
+              </span>
+            </label>
+
+            <button type="submit" class="btn-primary w-full py-4 text-xs tracking-[0.2em] uppercase mt-4" style="background: var(--ink); color: var(--off-white);">
+              Send reservation request
+            </button>
+            <p class="text-xs text-center min-h-[1rem]" style="color: var(--ink-soft);" id="contact-form-message"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section WhatsApp CTA -->
+    <div class="text-center mt-16 fade-up">
+      <a href="https://wa.me/212600000000?text=Hello%20Riad%20Amani%2C%20I%27d%20like%20to%20make%20a%20reservation." target="_blank" class="whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Or message us instantly
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-16 lg:py-20" style="background: var(--ink); color: var(--off-white);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid md:grid-cols-12 gap-12 mb-12">
+      <div class="md:col-span-5">
+        <h3 class="font-serif text-3xl mb-4">Riad <span class="italic font-light">Amani</span></h3>
+        <p class="text-sm max-w-md opacity-70 mb-6 leading-relaxed">A small guesthouse in the Marrakech medina, run by the Amani family since 2014. Eight rooms, one courtyard, and the slow pour of mint tea.</p>
+        <div class="flex gap-3">
+          <a href="#" aria-label="Instagram" class="w-10 h-10 border border-[color:var(--off-white)]/30 flex items-center justify-center hover:bg-[color:var(--terracotta)] hover:border-[color:var(--terracotta)] transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-10 h-10 border border-[color:var(--off-white)]/30 flex items-center justify-center hover:bg-[color:var(--terracotta)] hover:border-[color:var(--terracotta)] transition-colors">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/212600000000" target="_blank" aria-label="WhatsApp" class="w-10 h-10 border border-[color:var(--off-white)]/30 flex items-center justify-center hover:bg-[color:var(--whatsapp)] hover:border-[color:var(--whatsapp)] transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="md:col-span-3">
+        <h4 class="text-[10px] tracking-[0.3em] uppercase mb-5 opacity-50">Explore</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#about" class="hover:text-[color:var(--dusk)] transition-colors">Story</a></li>
+          <li><a href="#services" class="hover:text-[color:var(--dusk)] transition-colors">Experience</a></li>
+          <li><a href="#gallery" class="hover:text-[color:var(--dusk)] transition-colors">Gallery</a></li>
+          <li><a href="#faq" class="hover:text-[color:var(--dusk)] transition-colors">Questions</a></li>
+          <li><a href="#contact" class="hover:text-[color:var(--dusk)] transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4">
+        <h4 class="text-[10px] tracking-[0.3em] uppercase mb-5 opacity-50">Hours</h4>
+        <ul class="space-y-3 text-sm opacity-70">
+          <li class="flex justify-between border-b border-[color:var(--off-white)]/10 pb-2"><span>Reception</span><span>7:00 – 22:00</span></li>
+          <li class="flex justify-between border-b border-[color:var(--off-white)]/10 pb-2"><span>Breakfast</span><span>8:00 – 10:30</span></li>
+          <li class="flex justify-between border-b border-[color:var(--off-white)]/10 pb-2"><span>Hammam</span><span>By appointment</span></li>
+          <li class="flex justify-between border-b border-[color:var(--off-white)]/10 pb-2"><span>Dining</span><span>19:00 – 22:00</span></li>
+          <li class="flex justify-between"><span>Library</span><span>Always open</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[color:var(--off-white)]/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-60">
+      <p>© 2024 Riad Amani. All rights reserved.</p>
+      <p>Designed with care in Marrakech.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close image">
+    <i data-lucide="x" class="w-6 h-6"></i>
+  </button>
+  <img src="" alt="" class="lightbox-img" id="lightbox-img">
+</div>
+
+<!-- Audio opt-in toast -->
+<div class="audio-toast fixed bottom-6 left-6 z-50 max-w-sm p-6 shadow-2xl" style="background: var(--ink); color: var(--off-white);" id="audio-toast">
+  <div class="flex items-start gap-3 mb-4">
+    <i data-lucide="music-2" class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--dusk);"></i>
+    <div>
+      <h4 class="font-serif text-base mb-1">A small invitation</h4>
+      <p class="text-xs leading-relaxed opacity-80">Would you like to listen to a soft ambient tone while you browse? It plays once, quietly, and you can stop it any time by closing the tab.</p>
+    </div>
+  </div>
+  <div class="flex gap-2">
+    <button id="audio-accept" class="flex-1 py-2 text-xs tracking-wider uppercase border border-[color:var(--off-white)]/30 hover:bg-[color:var(--terracotta)] hover:border-[color:var(--terracotta)] transition-colors">
+      Yes, play
+    </button>
+    <button id="audio-decline" class="flex-1 py-2 text-xs tracking-wider uppercase opacity-70 hover:opacity-100 transition-opacity">
+      No thanks
+    </button>
+  </div>
+</div>
+
+<!-- Back to top -->
+<button id="back-top" class="fixed bottom-6 left-6 z-40 w-12 h-12 border flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500" style="background: var(--ink); color: var(--off-white); border-color: var(--ink);" aria-label="Back to top">
+  <i data-lucide="arrow-up" class="w-4 h-4"></i>
+</button>
+
+
+</body>
+</html>
